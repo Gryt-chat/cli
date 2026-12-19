@@ -24,7 +24,7 @@ export async function newGuest(browser, label, log) {
 
 export async function joinByAddress(guest, host) {
   const { page } = guest;
-  await page.getByRole("button", { name: "Add a server" }).first().click();
+  await page.getByRole("button", { name: /^Add (a|new) server$/ }).first().click();
   const dialog = page.getByRole("dialog", { name: "Join a server" });
   await dialog.getByLabel("Invite or server address").fill(host);
   await dialog.getByText("No account needed").waitFor({ timeout: 20_000 });
