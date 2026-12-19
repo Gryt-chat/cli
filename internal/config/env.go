@@ -211,6 +211,9 @@ func (s *Store) WriteCompose(profile Profile) (string, error) {
     networks:
       - %s
     restart: unless-stopped
+    # It decodes files strangers upload. Same limits as Gryt Cloud's workers.
+    mem_limit: 768m
+    pids_limit: 128
 `, profile.ID, workerEnvironment(settings), SharedNetwork)
 
 	// On Linux the daemon creates ./data as root and the server runs as uid 1001, so it

@@ -213,6 +213,9 @@ func TestEveryServerGetsAnImageWorkerOnItsOwnStorage(t *testing.T) {
 				t.Fatalf("%s: the worker is missing %s:\n%s", tc.backend, want, worker)
 			}
 		}
+		if !strings.Contains(worker, "mem_limit: 768m") || !strings.Contains(worker, "pids_limit: 128") {
+			t.Fatalf("%s: the worker runs without memory and process limits:\n%s", tc.backend, worker)
+		}
 		if strings.Contains(worker, "JWT_SECRET") {
 			t.Fatalf("%s: the worker was handed the server's signing key", tc.backend)
 		}
