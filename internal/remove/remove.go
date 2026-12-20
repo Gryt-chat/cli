@@ -44,6 +44,10 @@ func Run(ctx context.Context, out io.Writer, store *config.Store, manager runtim
 	if !ok {
 		return Result{}, fmt.Errorf("server %q not found. Run gryt list to see the servers on this machine", opts.ServerID)
 	}
+	if profile.ID == "" {
+		// ServerDir("") is the servers folder itself, which holds every other server too.
+		return Result{}, fmt.Errorf("%q has no server id in its profile.json, so nothing was removed", profile.Name)
+	}
 	last := len(profiles) == 1
 	dir := store.ServerDir(profile.ID)
 	shared := store.SharedDir()
