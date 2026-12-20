@@ -124,7 +124,15 @@ const FilesystemBucket = "gryt"
 
 func isSensitiveKey(key string) bool {
 	upper := strings.ToUpper(key)
-	return strings.Contains(upper, "SECRET") || strings.Contains(upper, "PASSWORD") || strings.Contains(upper, "ACCESS_KEY")
+	if strings.Contains(upper, "SECRET") || strings.Contains(upper, "PASSWORD") || strings.Contains(upper, "ACCESS_KEY") {
+		return true
+	}
+	for _, part := range strings.Split(upper, "_") {
+		if part == "TOKEN" || part == "KEY" {
+			return true
+		}
+	}
+	return false
 }
 
 func quoteEnv(value string) string {

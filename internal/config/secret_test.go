@@ -122,3 +122,14 @@ func TestAProfileWithoutASecretDoesNotValidate(t *testing.T) {
 		t.Fatal("a profile with no secret should not validate")
 	}
 }
+
+func TestTokensAndKeysAreSensitive(t *testing.T) {
+	for key, want := range map[string]bool{
+		"GRYT_ADMIN_TOKEN": true, "API_KEY": true, "PRIVATE_KEY": true, "Z_PASSWORD": true,
+		"KEYCLOAK_URL": false, "MONKEY": false, "TOKENIZER": false,
+	} {
+		if got := isSensitiveKey(key); got != want {
+			t.Errorf("isSensitiveKey(%q) = %v, want %v", key, got, want)
+		}
+	}
+}
