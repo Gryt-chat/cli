@@ -169,3 +169,27 @@ func TestAFailedComposeDownLeavesTheFolder(t *testing.T) {
 		t.Fatal("the folder went although docker failed")
 	}
 }
+
+func TestAProfileWithoutAnIDNeverResolvesToTheServersFolder(t *testing.T) {
+	store := setup(t, "Alpha", "Beta")
+	data, err := os.ReadFile(filepath.Join(store.ServerDir("alpha"), "profile.json"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	ghost := filepath.Join(store.Root(), "servers", "ghost")
+	if err := os.MkdirAll(ghost, 0o700); err != nil {
+		t.Fatal(err)
+	}
+	noID := strings.Replace(string(data), `"id": "alpha"`, `"id": ""`, 1)
+	if err := os.WriteFile(filepath.Join(ghost, "profile.json"), []byte(noID), 0o600); err != nil {
+		t.Fatal(err)
+	}
+
+	_, _, err = run(t, store, &runtime.Fake{}, nil, Options{ServerID: "", Yes: true})
+	if err == nil || !strings.Contains(err.Error(), "has no server id") {
+		t.Fatalf("expected a refusal, got %v", err)
+	}
+	if !exists(store.ServerDir("beta")) {
+		t.Fatal("removing an id-less profile deleted another server")
+	}
+}
