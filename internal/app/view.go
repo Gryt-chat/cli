@@ -3,6 +3,7 @@ package app
 import (
 	"fmt"
 	"strings"
+	"unicode"
 
 	"charm.land/lipgloss/v2"
 )
@@ -136,7 +137,7 @@ func securityDescription(value string) string {
 func (m Model) viewLogs() string {
 	header := m.header(m.styles.muted.Render("LOGS"))
 	footer := m.styles.footer.Width(m.width).Render("esc back")
-	content := m.logs
+	content := stripControls(m.logs)
 	if strings.TrimSpace(content) == "" {
 		content = "No log output yet."
 	}
@@ -149,4 +150,52 @@ func (m Model) viewLogs() string {
 	// around log output costs columns that the output itself wants.
 	body := lipgloss.NewStyle().Height(maxLines).Render("  " + strings.Join(lines, "\n  "))
 	return header + "\n" + body + "\n" + footer
+}
+
+// stripControls drops CSI, OSC and two-byte escapes and other control characters, keeping newlines and tabs.
+func stripControls(s string) string {
+	var out strings.Builder
+	rs := []rune(s)
+	for i := 0; i < len(rs); i++ {
+		c := rs[i]
+		var next rune = -1
+		if i+1 < len(rs) {
+			next = rs[i+1]
+		}
+		introducer := rune(0)
+		switch {
+		case c == 0x1b && (next == '[' || next == ']'):
+			introducer, i = next, i+1
+		case c == 0x1b && next >= 0x30 && next <= 0x7e:
+			i++
+			continue
+		case c == 0x9b:
+			introducer = '['
+		case c == 0x9d:
+			introducer = ']'
+		case c == '\n' || c == '\t':
+			out.WriteRune(c)
+			continue
+		case unicode.IsControl(c):
+			continue
+		default:
+			out.WriteRune(c)
+			continue
+		}
+		if introducer == '[' {
+			for i++; i < len(rs) && (rs[i] < 0x40 || rs[i] > 0x7e); i++ {
+			}
+			continue
+		}
+		for i++; i < len(rs); i++ {
+			if rs[i] == 0x07 || rs[i] == 0x9c {
+				break
+			}
+			if rs[i] == 0x1b && i+1 < len(rs) && rs[i+1] == '\\' {
+				i++
+				break
+			}
+		}
+	}
+	return out.String()
 }
