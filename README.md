@@ -4,7 +4,7 @@
   <p>The terminal manager for self-hosted <a href="https://github.com/Gryt-chat/gryt">Gryt</a> servers.<br />Creates a server with working voice and uploads, then starts, stops, configures and updates every server on the machine.</p>
   <p>
     <a href="https://github.com/Gryt-chat/cli/releases/latest"><img src="https://img.shields.io/github/v/release/Gryt-chat/cli?style=flat-square&label=release&color=968FF8&cacheSeconds=3600" alt="GitHub Release" /></a>
-    <a href="LICENSE"><img src="https://img.shields.io/badge/license-AGPL--3.0-968FF8?style=flat-square" alt="License: AGPL-3.0" /></a>
+    <a href="LICENSE"><img src="https://img.shields.io/badge/license-PolyForm%20Noncommercial-968FF8?style=flat-square" alt="License: PolyForm Noncommercial 1.0.0" /></a>
     <a href="https://docs.gryt.chat"><img src="https://img.shields.io/badge/docs-docs.gryt.chat-968FF8?style=flat-square" alt="Docs" /></a>
   </p>
 </div>
@@ -195,4 +195,6 @@ in one place rather than ten, so it cannot fall out of step across repositories.
 
 ## License
 
-[AGPL-3.0](https://github.com/Gryt-chat/gryt/blob/main/LICENSE) — Part of [Gryt](https://github.com/Gryt-chat/gryt)
+[PolyForm Noncommercial 1.0.0](LICENSE) — Part of [Gryt](https://github.com/Gryt-chat/gryt)
+
+Free for personal and other noncommercial use. Making money with it needs a commercial licence. See [licensing](https://docs.gryt.chat/docs/about/licensing).
